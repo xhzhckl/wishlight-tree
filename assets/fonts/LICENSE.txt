@@ -1,0 +1,10 @@
+The two WOFF2 files in this folder are character subsets of Noto Serif SC
+and Noto Sans SC, used under the SIL Open Font License, Version 1.1.
+
+Noto Serif SC — Copyright 2012 Google Inc.
+Noto Sans SC  — Copyright 2012 Google Inc.
+
+License: https://openfontlicense.org/open-font-license-official-text/
+Font project: https://github.com/notofonts/noto-cjk
+
+Only the characters needed by this page are included in each subset.

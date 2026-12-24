@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#03100d">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no, email=no, address=no">
+  <title>星愿圣诞树｜把祝福藏进每一束光</title>
+  <meta name="description" content="一棵由光点组成的圣诞树。双指张开，光点散作三十句祝福；双指捏合，祝福重新聚成一棵树。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="星愿圣诞树">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="星愿圣诞树｜把祝福藏进每一束光">
+  <meta property="og:description" content="双指张开，光点散作三十句祝福；双指捏合，祝福重新聚成一棵树。">
+  <meta property="og:image" content="./assets/share-cover.png">
+  <meta property="og:image:width" content="500">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:type" content="image/png">
+  <meta itemprop="name" content="星愿圣诞树">
+  <meta itemprop="description" content="双指张开，光点散作三十句祝福；双指捏合，祝福重新聚成一棵树。">
+  <meta itemprop="image" content="./assets/share-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preload" href="./assets/fonts/wish-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/wish-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-mode="tree">
+  <!-- 让微信的链接卡片有可抓取的 300px 缩略图；部署后执行 npm run set-url -- https://你的域名/ 把 og:image 改为完整 HTTPS 地址。 -->
+  <img class="share-cover-source" src="./assets/share-cover.png" width="300" height="300" alt="" aria-hidden="true">
+
+  <div class="experience" id="experience" aria-describedby="instructions">
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient__glow ambient__glow--emerald"></div>
+      <div class="ambient__glow ambient__glow--gold"></div>
+      <div class="ambient__vignette"></div>
+      <div class="ambient__grain"></div>
+    </div>
+
+    <canvas id="scene" class="scene" aria-hidden="true"></canvas>
+
+    <div class="frame" aria-hidden="true">
+      <i class="frame__corner frame__corner--tl"></i>
+      <i class="frame__corner frame__corner--tr"></i>
+      <i class="frame__corner frame__corner--bl"></i>
+      <i class="frame__corner frame__corner--br"></i>
+    </div>
+
+    <div class="masthead" id="masthead">
+      <div class="topbar">
+        <div class="brand" aria-label="WISHLIGHT 星愿">
+          <svg class="brand__star" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1.4c.65 6.1 4.5 9.95 10.6 10.6-6.1.65-9.95 4.5-10.6 10.6C11.35 16.5 7.5 12.65 1.4 12 7.5 11.35 11.35 7.5 12 1.4Z"/>
+          </svg>
+          <span class="brand__name">WISHLIGHT</span>
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__cn">星愿</span>
+        </div>
+        <button class="share-btn" id="shareBtn" type="button" aria-label="分享这份祝福">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15V3m0 0L7.8 7.2M12 3l4.2 4.2M5 12.5v5.2A2.3 2.3 0 0 0 7.3 20h9.4a2.3 2.3 0 0 0 2.3-2.3v-5.2"/>
+          </svg>
+          <span>分享</span>
+        </button>
+      </div>
+
+      <div class="hero">
+        <p class="hero__kicker">
+          <span class="hero__rule" aria-hidden="true"></span>
+          <span>MERRY CHRISTMAS</span>
+          <span class="hero__rule" aria-hidden="true"></span>
+        </p>
+        <h1 class="hero__title" id="pageTitle">星愿圣诞树</h1>
+        <p class="hero__sub">
+          <span class="hero__sub-text hero__sub-text--tree">每一束光，都藏着一句给你的祝福</span>
+          <span class="hero__sub-text hero__sub-text--bloom">三十束光，三十个愿望，都在你眼前</span>
+        </p>
+      </div>
+    </div>
+
+    <aside class="edge-note edge-note--left" aria-hidden="true">
+      <span class="edge-note__index">NO. 01</span>
+      <span class="edge-note__rule"></span>
+      <span class="edge-note__text">A POCKET-SIZED WINTER NIGHT</span>
+    </aside>
+    <aside class="edge-note edge-note--right" aria-hidden="true">
+      <span class="edge-note__index">DEC. 25</span>
+      <span class="edge-note__rule"></span>
+      <span class="edge-note__text">把心愿，藏进光里</span>
+    </aside>
+
+    <div class="dock" id="dock">
+      <button class="toggle-btn" id="toggleBtn" type="button" aria-label="双指张开，或点击按钮，散开祝福">
+        <span class="toggle-btn__orb" aria-hidden="true">
+          <svg class="toggle-icon toggle-icon--out" viewBox="0 0 28 28">
+            <path d="M13 14H3.8m0 0 3.4-3.4M3.8 14l3.4 3.4M15 14h9.2m0 0-3.4-3.4M24.2 14l-3.4 3.4"/>
+            <circle cx="14" cy="14" r="1.5"/>
+          </svg>
+          <svg class="toggle-icon toggle-icon--in" viewBox="0 0 28 28">
+            <path d="M3.8 14H13m0 0-3.4-3.4M13 14l-3.4 3.4M24.2 14H15m0 0 3.4-3.4M15 14l3.4 3.4"/>
+            <circle cx="14" cy="14" r="1.5"/>
+          </svg>
+        </span>
+        <span class="toggle-btn__copy">
+          <span class="toggle-btn__label toggle-btn__label--tree">双指张开，散开祝福</span>
+          <span class="toggle-btn__label toggle-btn__label--bloom">双指捏合，让光点重聚</span>
+        </span>
+        <svg class="toggle-btn__chevron" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m6 3.5 4.5 4.5L6 12.5"/>
+        </svg>
+      </button>
+      <p class="dock__note">也可以轻点按钮</p>
+    </div>
+
+    <div class="share-layer" id="shareLayer" data-context="browser" hidden>
+      <button class="share-layer__scrim" type="button" tabindex="-1" aria-label="关闭分享卡片" data-close-share></button>
+      <svg class="share-arrow" viewBox="0 0 116 132" aria-hidden="true">
+        <path class="share-arrow__glow" d="M18 114C55 102 81 72 88 24"/>
+        <path class="share-arrow__line" d="M18 114C55 102 81 72 88 24"/>
+        <path class="share-arrow__head" d="m72 38 16-15 11 19"/>
+        <circle cx="18" cy="114" r="3"/>
+      </svg>
+      <section class="share-panel" role="dialog" aria-modal="true" aria-labelledby="shareTitle" aria-describedby="shareDesc">
+        <button class="icon-btn share-close" id="shareClose" type="button" aria-label="关闭分享卡片">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>
+        </button>
+        <svg class="share-panel__star" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 1.4c.65 6.1 4.5 9.95 10.6 10.6-6.1.65-9.95 4.5-10.6 10.6C11.35 16.5 7.5 12.65 1.4 12 7.5 11.35 11.35 7.5 12 1.4Z"/>
+        </svg>
+        <p class="share-kicker">SHARE THE LIGHT</p>
+        <h2 class="share-title" id="shareTitle">把这份星光<br>送给想念的人</h2>
+        <p class="share-desc share-desc--wechat" id="shareDescWechat">点击屏幕右上角 <span class="share-desc__dots">···</span><br>选择「发送给朋友」或「分享到朋友圈」</p>
+        <p class="share-desc share-desc--browser" id="shareDesc">复制页面链接，在微信里发给朋友，<br>就能一起打开这棵星愿树。</p>
+        <div class="share-actions">
+          <button class="share-copy" id="shareCopy" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="1.8"/><path d="M13 7V5a1.8 1.8 0 0 0-1.8-1.8H5.8A1.8 1.8 0 0 0 4 5v7a1.8 1.8 0 0 0 1.8 1.8H7"/></svg>
+            <span>复制页面链接</span>
+          </button>
+          <button class="share-done" id="shareDone" type="button">知道了</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="live" aria-live="polite"></div>
+    <div class="sr-only" id="instructions">星愿圣诞树。双指张开放大画面，光点会散开成三十句祝福；双指捏合，光点重新聚成一棵圣诞树。也可以点击屏幕下方的按钮，或使用键盘加减号。</div>
+    <ul class="sr-only" id="wishList" aria-label="藏在光点里的三十句祝福"></ul>
+  </div>
+
+  <noscript>
+    <div class="noscript">
+      <span class="noscript__star">✦</span>
+      <p>请开启 JavaScript 后刷新页面，<br>收下这棵星愿圣诞树。</p>
+    </div>
+  </noscript>
+  <script src="./js/app.js"></script>
+  <script>
+    // If an older webview fails before the app can finish booting, never leave
+    // the page's copy hidden forever.
+    window.setTimeout(function () {
+      document.documentElement.classList.add('is-ready');
+    }, 2600);
+  </script>
+</body>
+</html>
